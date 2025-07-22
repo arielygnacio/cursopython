@@ -1,0 +1,11 @@
+def bubble_sort(lista):
+    n = len(lista)
+    for i in range (n - 1):
+        for j in range (n - 1 - 1):
+            if lista[j] > lista[j + 1]:
+                lista[j], lista[j + 1] = lista[j + 1], lista[j]
+    return lista
+
+lista = [64, 34, 25, 12, 22, 11, 90]
+lista_ordenada = bubble_sort(lista)
+print(f"lista ordenada : {lista_ordenada}")
