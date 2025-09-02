@@ -1,6 +1,7 @@
 #Diseñar un sistema de gestion universitaria que registre los estudiantes.
 #Profesor, carreras, materias y examenes.
 from datetime import date
+import tkinter as tk
 
 
 class person:
@@ -33,7 +34,20 @@ class career:
         self.code = code
         self.name = name
         self.subjects = subjects
-    
+        
+class subject:
+    def __init__(self, code: str, nome: str) -> None:
+        self.code = code
+        self.name = nome
+        self.exams: list['exam'] = []
+        self.career: list['career'] = []
+        
+class exam:
+    def __init__(self, id:int, date: date, subject: 'subject', teacher: 'teacher') -> None:
+        self.date = date
+        self.subject = subject
+        self.teacher = teacher
+        
 
   
     class Course:
